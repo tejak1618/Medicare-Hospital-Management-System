@@ -1,0 +1,24 @@
+
+# Java and Maven
+**/target/
+**/*.class
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+*.iml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak

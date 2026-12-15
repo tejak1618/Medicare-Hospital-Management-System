@@ -1,0 +1,3 @@
+package com.medicare.hospital.controller;
+import com.medicare.hospital.dto.*; import com.medicare.hospital.service.AuthService; import jakarta.validation.Valid; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/auth") public class AuthController {private final AuthService service;public AuthController(AuthService s){service=s;} @PostMapping("/register") public AuthResponse register(@Valid @RequestBody RegisterRequest q){return service.register(q);} @PostMapping("/login") public AuthResponse login(@Valid @RequestBody LoginRequest q){return service.login(q);}}

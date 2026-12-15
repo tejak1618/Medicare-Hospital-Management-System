@@ -1,0 +1,17 @@
+{
+  "info": {"name":"MediCare Hospital API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Authentication","item":[
+      {"name":"Register patient","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"patient1\",\n  \"email\": \"patient1@example.com\",\n  \"password\": \"Password123\"\n}"},"url":"{{baseUrl}}/api/auth/register"}},
+      {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"patient1\",\n  \"password\": \"Password123\"\n}"},"url":"{{baseUrl}}/api/auth/login"}}
+    ]},
+    {"name":"Patients","item":[
+      {"name":"List patients","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/patients"}},
+      {"name":"Create patient","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"fullName\": \"Sample Patient\",\n  \"dateOfBirth\": \"2000-01-15\",\n  \"gender\": \"OTHER\",\n  \"phone\": \"9000000000\",\n  \"email\": \"sample@example.com\",\n  \"address\": \"Hyderabad\"\n}"},"url":"{{baseUrl}}/api/patients"}}
+    ]},
+    {"name":"Departments","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/departments"}},
+    {"name":"Doctors","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/doctors"}},
+    {"name":"Appointments","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/appointments"}}
+  ]
+}
